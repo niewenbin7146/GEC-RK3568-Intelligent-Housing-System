@@ -6,7 +6,7 @@
  */
 #include "sh_theme.h"
 
-sh_palette_t shpa1;
+sh_palette_t sh_pal;
 bool sh_dark = false;
 
 /* —— 两套色板 ———————————————————————————————————————————— */
@@ -16,7 +16,7 @@ static const sh_palette_t SH_LIGHT = {
     .fg = {.red = 0x33, .green = 0x33, .blue = 0x33},
     .sub = {.red = 0x99, .green = 0x99, .blue = 0x99},
     .border = {.red = 0xEE, .green = 0xEE, .blue = 0xEE},
-    .icon_bg = {.red = 0xF5, .green = 0xF5, .blue = 0xF5},
+    .icon_bg = {.red = 0xFF, .green = 0xFF, .blue = 0xFF},
     .accent = {.red = 0xFF, .green = 0x6B, .blue = 0x00},
     .accent_soft = {.red = 0xFF, .green = 0xF1, .blue = 0xE6}
 
@@ -48,7 +48,7 @@ lv_style_t sh_st_screen, sh_st_card, sh_st_icon, sh_st_title, sh_st_sub,
     sh_st_h1, sh_st_big, sh_st_sec, sh_st_row, sh_st_chip, sh_st_btn,
     sh_st_btn_prime, sh_st_slider_ind, sh_st_slider_knob, sh_st_sw_on,
     sh_st_bar_top, sh_st_bar_bottom, sh_st_tab, sh_st_tab_on, sh_st_chart_div,
-    sh_st_scrollbar;
+    sh_st_scrollbar, sh_st_chip_v2;
 
 static void style_init(void) {
   /* 屏幕底 */
@@ -57,7 +57,7 @@ static void style_init(void) {
   lv_style_set_pad_all(&sh_st_screen, 0);
 
   /* 白卡：圆角14 + 发丝边 + 低阴影 */
-  lv_style_init(&sh_st_screen);
+  lv_style_init(&sh_st_card);
   lv_style_set_radius(&sh_st_card, 14);
   lv_style_set_bg_opa(&sh_st_card, LV_OPA_COVER);
   lv_style_set_border_width(&sh_st_card, 1);
@@ -74,14 +74,19 @@ static void style_init(void) {
   /* 文字 */
   lv_style_init(&sh_st_title);
   lv_style_set_text_font(&sh_st_title, SH_FONT_16);
+  lv_style_set_text_color(&sh_st_title, sh_pal.fg);
   lv_style_init(&sh_st_sub);
   lv_style_set_text_font(&sh_st_sub, SH_FONT_14);
+  lv_style_set_text_color(&sh_st_sub, sh_pal.sub);
   lv_style_init(&sh_st_h1);
   lv_style_set_text_font(&sh_st_h1, SH_FONT_24);
+  lv_style_set_text_color(&sh_st_h1, sh_pal.fg);
   lv_style_init(&sh_st_big);
   lv_style_set_text_font(&sh_st_big, SH_FONT_32);
+  lv_style_set_text_color(&sh_st_big, sh_pal.fg);
   lv_style_init(&sh_st_sec);
   lv_style_set_text_font(&sh_st_sec, SH_FONT_14);
+  lv_style_set_text_color(&sh_st_sec, sh_pal.fg);
 
   /* 设置行：底部发丝边 */
   lv_style_init(&sh_st_row);
@@ -97,7 +102,13 @@ static void style_init(void) {
   lv_style_set_bg_opa(&sh_st_chip, LV_OPA_COVER);
   lv_style_set_pad_hor(&sh_st_chip, 14);
   lv_style_set_pad_ver(&sh_st_chip, 7);
-  lv_style_set_text_font(&sh_st_chip, SH_FONT_14);
+
+  /* 状态胶囊2 */
+  lv_style_init(&sh_st_chip_v2);
+  lv_style_set_radius(&sh_st_chip_v2, LV_RADIUS_CIRCLE);
+  lv_style_set_bg_opa(&sh_st_chip_v2, LV_OPA_COVER);
+  lv_style_set_pad_hor(&sh_st_chip_v2, 14);
+  lv_style_set_pad_ver(&sh_st_chip_v2, 7);
 
   /* 按钮 */
   lv_style_init(&sh_st_btn);
@@ -106,19 +117,18 @@ static void style_init(void) {
   lv_style_set_border_width(&sh_st_btn, 1);
   lv_style_set_pad_hor(&sh_st_btn, 18);
   lv_style_set_pad_ver(&sh_st_btn, 8);
-  lv_style_set_text_font(&sh_st_btn, SH_FONT_14);
 
   lv_style_init(&sh_st_btn_prime);
   lv_style_set_radius(&sh_st_btn_prime, LV_RADIUS_CIRCLE);
   lv_style_set_bg_opa(&sh_st_btn_prime, LV_OPA_COVER);
   lv_style_set_pad_hor(&sh_st_btn_prime, 20);
   lv_style_set_pad_ver(&sh_st_btn_prime, 9);
-  lv_style_set_text_font(&sh_st_btn_prime, SH_FONT_14);
+  // lv_style_set_text_font(&sh_st_btn_prime, SH_FONT_14);
 
   /* 滑块 */
   lv_style_init(&sh_st_slider_ind);            /* LV_PART_INDICATOR 上使用 */
   lv_style_init(&sh_st_slider_knob);           /* LV_PART_KNOB 上使用 */
-  lv_style_set_pad_all(&sh_st_slider_knob, 8); /* 扩大触控热区 */
+  lv_style_set_pad_all(&sh_st_slider_knob, 7); /* 扩大触控热区 */
 
   /* 开关 ON 指示（LV_PART_INDICATOR | LV_STATE_CHECKED 上使用） */
   lv_style_init(&sh_st_sw_on);
@@ -142,7 +152,7 @@ static void style_init(void) {
   lv_style_set_bg_opa(&sh_st_tab, LV_OPA_TRANSP);
   lv_style_set_border_width(&sh_st_tab, 0);
   lv_style_set_radius(&sh_st_tab, 0);
-  lv_style_set_text_font(&sh_st_tab, SH_FONT_14);
+  // lv_style_set_text_font(&sh_st_tab, SH_FONT_14);
 
   lv_style_init(&sh_st_tab_on); /* LV_STATE_CHECKED 上使用 */
 
@@ -175,12 +185,15 @@ void sh_theme_apply(bool dark) {
   lv_style_set_text_color(&sh_st_sub, sh_pal.sub);
   lv_style_set_text_color(&sh_st_h1, sh_pal.fg);
   lv_style_set_text_color(&sh_st_big, sh_pal.fg);
-  lv_style_set_text_color(&sh_st_sec, sh_pal.sub);
+  lv_style_set_text_color(&sh_st_sec, sh_pal.fg);
 
   lv_style_set_border_color(&sh_st_row, sh_pal.border);
 
   lv_style_set_bg_color(&sh_st_chip, sh_pal.icon_bg);
   lv_style_set_text_color(&sh_st_chip, sh_pal.fg);
+
+  lv_style_set_bg_color(&sh_st_chip_v2, sh_pal.bg);
+  lv_style_set_text_color(&sh_st_chip_v2, sh_pal.fg);
 
   lv_style_set_bg_color(&sh_st_btn, sh_pal.icon_bg);
   lv_style_set_border_color(&sh_st_btn, sh_pal.border);
@@ -191,7 +204,8 @@ void sh_theme_apply(bool dark) {
 
   lv_style_set_bg_color(&sh_st_slider_ind, sh_pal.accent);
   lv_style_set_bg_color(&sh_st_slider_knob, sh_pal.card);
-  lv_style_set_border_color(&sh_st_slider_knob, sh_pal.border);
+  lv_style_set_border_color(&sh_st_slider_knob, sh_pal.accent);
+  lv_style_set_border_width(&sh_st_slider_knob, 3);
   lv_style_set_shadow_color(&sh_st_slider_knob, sh_pal.fg);
 
   lv_style_set_bg_color(&sh_st_sw_on, sh_pal.accent);
@@ -224,22 +238,23 @@ lv_obj_t* sh_card(lv_obj_t* parent) {
   return o;
 }
 
-lv_obj_t* sh_label(lv_obj_t* parent, const char* txt, const lv_font_t* font,
-                   lv_color_t color) {
+lv_obj_t* sh_label(lv_obj_t* parent, const char* txt, const lv_style_t* style) {
   lv_obj_t* o = lv_label_create(parent);
   lv_label_set_text(o, txt);
-  lv_obj_set_style_text_font(o, font, 0);
-  lv_obj_set_style_text_color(o, color, 0);
+  lv_obj_add_style(o, style, 0);
   return o;
 }
 
-lv_obj_t* sh_icon_box(lv_obj_t* parent, const char* symbol) {
+lv_obj_t* sh_icon_box(lv_obj_t* parent, const void* image_src) {
   lv_obj_t* box = lv_obj_create(parent);
   lv_obj_add_style(box, &sh_st_icon, 0);
   lv_obj_remove_flag(box, LV_OBJ_FLAG_SCROLLABLE);
   lv_obj_set_size(box, 40, 40);
-  lv_obj_t* ico = lv_label_create(box);
-  lv_label_set_text(ico, symbol);
+  lv_obj_t* ico = lv_image_create(box);
+  lv_obj_set_size(ico, 24, 24);
+  lv_image_set_src(ico, image_src);
+  /* 统一拉伸适配到 24×24，防止未来放入其它尺寸图标时溢出 */
+  lv_image_set_align(ico, LV_IMAGE_ALIGN_STRETCH);
   lv_obj_center(ico);
   return box;
 }

@@ -6,6 +6,7 @@
 #include "lvgl/demos/lv_demos.h"
 #include "lvgl/examples/lv_examples.h"
 #include "lvgl/lvgl.h"
+#include "mycode/smart_home_ui.h"
 static const char* getenv_default(const char* name, const char* dflt) {
   return getenv(name) ?: dflt;
 }
@@ -113,7 +114,7 @@ void test03() {
   // 设置标签的宽高
   lv_obj_set_size(label, 200, 50);
   // 设置标签的内容
-  lv_label_set_text(label, "我叫聂文斌。");
+  lv_label_set_text(label, "你好，世界");
   // 设置标签文本模式
   lv_label_set_long_mode(label, LV_LABEL_LONG_SCROLL_CIRCULAR);
   // lv_label_set_long_mode(label, LV_LABEL_LONG_SCROLL);

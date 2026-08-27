@@ -11,7 +11,7 @@ typedef struct {
   lv_color_t fg;          /* 主文字    浅 #333333 / 深 #F2F3F5 */
   lv_color_t sub;         /* 次文字    浅 #999999 / 深 #8A8F96 */
   lv_color_t border;      /* 描边分隔  浅 #EEEEEE / 深 #33363B */
-  lv_color_t icon_bg;     /* 图标底板  浅 #F5F5F5 / 深 #2E3136 */
+  lv_color_t icon_bg;     /* 图标底板  浅 #FFFFFF / 深 #2E3136 */
   lv_color_t accent;      /* 小米橙    浅 #FF6B00 / 深 #FF7A1F */
   lv_color_t accent_soft; /* 橙色弱底  浅 #FFF1E6 / 深 #3B2B1E */
 } sh_palette_t;
@@ -39,8 +39,9 @@ extern lv_style_t sh_st_bar_top;     /* 状态栏（白底 + 下边线） */
 extern lv_style_t sh_st_bar_bottom;  /* 底部导航（白底 + 上边线） */
 extern lv_style_t sh_st_tab;         /* 导航按钮 */
 extern lv_style_t sh_st_tab_on;      /* 导航选中 */
-extern lv_style_t sh_st_char_div;    /* 图表网格线 */
+extern lv_style_t sh_st_chart_div;   /* 图表网格线 */
 extern lv_style_t sh_st_scrollbar;   /* 滚动条 */
+extern lv_style_t sh_st_chip_v2;
 
 void sh_theme_init(void);
 void sh_theme_apply(bool dark);
@@ -51,9 +52,8 @@ void sh_theme_subscribe(sh_theme_cb_t cb);
 
 /* —— 常用构件 ———————————————————————————————————— */
 lv_obj_t* sh_card(lv_obj_t* parent); /* 卡片容器 */
-lv_obj_t* sh_label(lv_obj_t* parent, const char* txt, const lv_font_t* font,
-                   lv_color_t color);
-lv_obj_t* sh_icon_box(lv_obj_t* parent, const char* symbol); /* 图标底板 */
+lv_obj_t* sh_label(lv_obj_t* parent, const char* txt, const lv_style_t* style);
+lv_obj_t* sh_icon_box(lv_obj_t* parent, const void* symbol); /* 图标底板 */
 lv_obj_t* sh_page(lv_obj_t* parent);                         /* 页签滚动容器 */
 
 #endif /*_SH_THEME_H_*/
