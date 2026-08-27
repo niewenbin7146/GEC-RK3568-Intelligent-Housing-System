@@ -1,9 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/mnt/hgfs/share/ubuntu_demo/build/cmake_install.cmake",
-		"/mnt/hgfs/share/ubuntu_demo/build/freetype-2.13.3/cmake_install.cmake",
-		"/mnt/hgfs/share/ubuntu_demo/build/lvgl/cmake_install.cmake"
-	],
-	"Parallel" : false
-}
